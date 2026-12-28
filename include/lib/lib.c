@@ -108,7 +108,7 @@ object *create_mesh(geometry *geo, material *mat, objAttrib *attr) {
   obj->geo = geo;
   obj->mat = mat;
   obj->attrib = *attr;
-  set_obj_attrib(obj, attr);
+  /* set_obj_attrib(obj, attr); */
   return obj;
 }
 

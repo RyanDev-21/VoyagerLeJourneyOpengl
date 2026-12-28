@@ -130,7 +130,7 @@ void cam_mouse_callback(camera *cam, double xpos, double ypos,
   (void)user_data;
   if (first_mouse) {
     lastX = xpos;
-    lastY = xpos;
+    lastY = ypos;
     first_mouse = false;
     return;
   }
@@ -281,14 +281,16 @@ int main(void) {
     renderer_set_obj_list(obj_list, 2);
     glUseProgram(mat->shader->shaderID);
     setVec3(mat->shader->shaderID, "lightColor", (vec3){1.0f, 1.0f, 1.0f});
-    setVec3(mat->shader->shaderID, "material.ambient",
-            (vec3){1.0f, 0.5f, 0.31f});
-    setVec3(mat->shader->shaderID, "material.diffuse",
-            (vec3){1.0f, 0.5f, 0.31f});
-    setVec3(mat->shader->shaderID, "material.specular",
-            (vec3){0.5f, 0.5f, 0.5f});
-    setFloat(mat->shader->shaderID, "material.shininess", 32.0f);
-    /* setVec3(mat->shader3->shaderID, "lightColor", 1.0f, 1.0f, 1.0f); */
+    /* setVec3(mat->shader->shaderID, "material.diffuse", */
+    /*         (vec3){1.0f, 0.5f, 0.31f}); */
+    /* setVec3(mat->shader->shaderID, "material.specular", */
+    /*         (vec3){0.5f, 0.5f, 0.5f}); */
+    /* setFloat(mat->shader->shaderID, "material.shininess", 32.0f); */
+
+    glm_vec3_copy((vec3){1.0f, 0.5f, 0.31f}, mat->props.ambient);
+    glm_vec3_copy((vec3){1.0f, 0.5f, 0.31f}, mat->props.diffuse);
+    glm_vec3_copy((vec3){0.5f, 0.5f, 0.5f}, mat->props.specular);
+    mat->props.shininess = 32.0f;
     /* setVec3(mat->shader3->shaderID, "objectColor", 1.0f, 0.5f, 0.31f); */
     vec3 pos;
     glm_vec3_copy(obj2->attrib.position, pos);
