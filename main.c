@@ -106,6 +106,7 @@ void cam_vec3_move(vec3 points, vec3 *pos, float speed) {
 float lastX = 0;
 float lastY = 0;
 float sensitivity = 0.01f;
+bool first_mouse = true;
 
 void apply_direction_cam(camera *cam, float xoffset, float yoffset) {
   cam->yaw += xoffset;
@@ -123,9 +124,16 @@ void apply_direction_cam(camera *cam, float xoffset, float yoffset) {
   glm_normalize(direction);
   glm_vec3_copy(direction, cam->point_dir);
 }
+
 void cam_mouse_callback(camera *cam, double xpos, double ypos,
                         void *user_data) {
   (void)user_data;
+  if (first_mouse) {
+    lastX = xpos;
+    lastY = xpos;
+    first_mouse = false;
+    return;
+  }
   float xoffset = xpos - lastX;
   float yoffset = ypos - lastY;
   lastX = xpos;
@@ -261,7 +269,7 @@ int main(void) {
   cam_set_update_scroll_callback(cam2, cam_scroll_callback, NULL);
   renderer_init(window);
   float current_time;
-  float last_time;
+  float last_time = glfwGetTime();
   object *obj_list[2] = {obj, obj2};
   while (!glfwWindowShouldClose(window)) {
     glfwGetFramebufferSize(window, &width, &height);
